@@ -11,7 +11,7 @@ to it by itself when OpenWrt fails to start.
 
 ## Status
 
-Last update: **2026-12-25**. Goal: the same as our
+Last update: **2026-12-31**. Goal: the same as our
 [Nokia G-2425G port](https://github.com/dtechterminal/g2425g-openwrt), which has
 the same chip. This table changes with every step.
 
@@ -21,7 +21,7 @@ the same chip. This table changes with every step.
 |---|---|---|
 | Install from the running stock firmware, no serial cable | ✅ | also again after going back to stock |
 | Going back to stock | ✅ | by hand, and by itself after a kernel crash, a frozen processor and a missing root filesystem. Not tried: a damaged kernel |
-| Upgrade (`sysupgrade`) | ✅ | with and without keeping the settings |
+| Upgrade (`sysupgrade`) | ✅ | with and without keeping the settings. Since 2026-12-31: refuses during the first two minutes after a start (the trial), so a restart cannot go to stock by mistake. Not tested on hardware |
 | Crash logs that outlive a restart | ✅ | |
 | LAN, 2 × 1 Gbit/s | ✅ | both sockets carry traffic: LAN 2 the home network, LAN 1 the bridge to the fibre |
 | WiFi 2.4 and 5 GHz | ✅ | a laptop joined both. 2.4 GHz about 50 Mbit/s, 5 GHz close to the router: 616 Mbit/s to it. Between a WiFi laptop and a computer on LAN 2: 300 down, 390 up. WPA3 works on both bands. From further away 110 to 210 |
