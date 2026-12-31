@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From d83df5b031f88bd8f2c5b729fb1ad3bcaf84a994 Mon Sep 17 00:00:00 2001
 From: dttos <dttos@localhost>
 Date: Thu, 24 Dec 2026 18:12:37 +0530
-Subject: [PATCH] econet: en7528: RH821GWV-DG: keep the kernel log over a
+Subject: [PATCH 2/5] econet: en7528: RH821GWV-DG: keep the kernel log over a
  reset, restart on lockups
 
 The hardware NAT's safety latch asks pstore how the last start ended. This
@@ -71,10 +71,10 @@ index c9bbb08..5b9e3cc 100644
  
  	/* The timer/watchdog block ticks at half this rate: 112.5 MHz. */
 diff --git a/target/linux/econet/image/en7528.mk b/target/linux/econet/image/en7528.mk
-index 5642b13..8c7a928 100644
+index c85123c..59af443 100644
 --- a/target/linux/econet/image/en7528.mk
 +++ b/target/linux/econet/image/en7528.mk
-@@ -146,6 +146,7 @@ define Device/richerlink_rh821gwv-dg
+@@ -158,6 +158,7 @@ define Device/richerlink_rh821gwv-dg
    KERNEL := kernel-bin | append-dtb | rh821gwv-boot-guard | lzma | \
      check-size 3900k | kernel-trx | rh821gwv-boot-mark
    KERNEL_INITRAMFS := kernel-bin | append-ram-dtb | check-size 15m
@@ -83,3 +83,6 @@ index 5642b13..8c7a928 100644
 +    kmod-mt7663-firmware-ap kmod-ramoops
  endef
  TARGET_DEVICES += richerlink_rh821gwv-dg
+-- 
+2.56.1
+

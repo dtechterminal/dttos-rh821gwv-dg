@@ -1,32 +1,45 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: dttos <dttos@localhost>
+From 9a987a90ae99edd8834602394f37212bbe2ea063 Mon Sep 17 00:00:00 2001
+From: Ankur Pandey <ankurpandeyvns@gmail.com>
 Date: Thu, 24 Dec 2026 18:47:28 +0530
-Subject: [PATCH] econet: en7528: RH821GWV-DG: two LAN sockets, the laser chip
+Subject: [PATCH 3/5] econet: en7528: RH821GWV-DG: two LAN sockets, the laser
+ chip
 
-The router has two LAN sockets, on switch ports 4 and 3. Both had a link.
+The hardware NAT's safety latch asks pstore how the last start ended. This
+board had no ramoops, so every end that was not a clean restart, a power cut
+included, counted as a hang and would switch hardware NAT off.
 
-Describe the laser chip for a receive-only driver. No such driver is in the
-image. Not tested on a router.
+A soft lockup did not restart the router either: procd goes on feeding the
+watchdog from another CPU. softlockup_panic=1, as on the Nokia G-2425G.
+
+Not tested on a router: whether RAM outlives this bootloader's DRAM setup.
+Its code does not write to that MiB. If RAM is lost, a hang looks like a
+power cut, and only the third one in a row switches hardware NAT off.
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 ---
- .../econet/base-files/etc/board.d/02_network  |  2 +-
+ .../econet/base-files/etc/board.d/02_network  |  6 ++-
  .../dts/en7528_richerlink_rh821gwv-dg.dts     | 51 ++++++++++++++-----
- 2 files changed, 40 insertions(+), 13 deletions(-)
+ 2 files changed, 43 insertions(+), 14 deletions(-)
 
 diff --git a/target/linux/econet/base-files/etc/board.d/02_network b/target/linux/econet/base-files/etc/board.d/02_network
-index cd4441c..4f76cf5 100644
+index 9fc5256..5abe814 100644
 --- a/target/linux/econet/base-files/etc/board.d/02_network
 +++ b/target/linux/econet/base-files/etc/board.d/02_network
-@@ -14,7 +14,7 @@ econet_setup_interfaces()
+@@ -13,10 +13,12 @@ econet_setup_interfaces()
+ 	jiofiber,jcow407|\
  	jiofiber,jcow414|\
  	nokia,g-2425g|\
- 	richerlink,rh821gwv-dg)
--		ucidef_set_interface_lan "lan1 lan2 lan3 lan4"
-+		ucidef_set_interface_lan "lan1 lan2"
+-	nokia,g-2425g-415m|\
+-	richerlink,rh821gwv-dg)
++	nokia,g-2425g-415m)
+ 		ucidef_set_interface_lan "lan1 lan2 lan3 lan4"
  		;;
++	richerlink,rh821gwv-dg)
++		ucidef_set_interface_lan "lan1 lan2"
++		;;
  	*)
  		# The remaining boards have no DSA switch driver yet.
+ 		ucidef_set_interface_lan "eth0"
 diff --git a/target/linux/econet/dts/en7528_richerlink_rh821gwv-dg.dts b/target/linux/econet/dts/en7528_richerlink_rh821gwv-dg.dts
 index 5b9e3cc..5a0f98c 100644
 --- a/target/linux/econet/dts/en7528_richerlink_rh821gwv-dg.dts
@@ -100,3 +113,6 @@ index 5b9e3cc..5a0f98c 100644
 +		reg = <0x140477 0xe1>;
 +	};
 +};
+-- 
+2.56.1
+

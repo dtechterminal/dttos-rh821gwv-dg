@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From ad7745a846d3d3899113a3f4289726a61ac93584 Mon Sep 17 00:00:00 2001
 From: dttos <dttos@localhost>
 Date: Fri, 25 Dec 2026 04:05:01 +0530
-Subject: [PATCH] econet: en7528: RH821GWV-DG: the lamps, matched to their pins
- with a camera
+Subject: [PATCH 5/5] econet: en7528: RH821GWV-DG: the lamps, matched to their
+ pins with a camera
 
 LAN1 and LAN2 were lit for good: they hang on the LED pins of the switch
 PHYs behind the two sockets, which nothing had set up. The 2.4G lamp was
@@ -14,10 +14,10 @@ is the red half of the 5G lamp. There is one USB lamp, GPIO 6.
  2 files changed, 69 insertions(+), 15 deletions(-)
 
 diff --git a/target/linux/econet/base-files/etc/board.d/01_leds b/target/linux/econet/base-files/etc/board.d/01_leds
-index 26be2d3..4eef282 100644
+index 3fe44e0..49cf2a0 100644
 --- a/target/linux/econet/base-files/etc/board.d/01_leds
 +++ b/target/linux/econet/base-files/etc/board.d/01_leds
-@@ -47,9 +47,12 @@ nokia,g-2425g)
+@@ -48,9 +48,12 @@ nokia,g-2425g-415m)
  	ucidef_set_led_wlan "wlan5g" "WLAN 5G" "mt76-phy1" "phy1tpt"
  	;;
  richerlink,rh821gwv-dg)
@@ -165,3 +165,6 @@ index 55e0a29..9022244 100644
  	};
  };
  
+-- 
+2.56.1
+

@@ -1,8 +1,8 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 0ca230742ee63c281e24d9a30fd7c06ba8ad1f2f Mon Sep 17 00:00:00 2001
 From: dttos <dttos@localhost>
 Date: Thu, 24 Dec 2026 22:21:47 +0530
-Subject: [PATCH] econet: en7528: RH821GWV-DG: hold the laser off with GPIO 16,
- fibre nodes
+Subject: [PATCH 4/5] econet: en7528: RH821GWV-DG: hold the laser off with GPIO
+ 16, fibre nodes
 
 Low on GPIO 16 lets the laser send, high holds it off. Drive it high from
 the start instead of leaving it to the board's pull-up. Add the fibre PHY
@@ -86,3 +86,6 @@ index 5a0f98c..55e0a29 100644
  };
  
  /* the unit's optical calibration, only read */
+-- 
+2.56.1
+
