@@ -29,6 +29,7 @@ SETTLE=${BOOT_GUARD_SETTLE:-60}
 STEP=${BOOT_GUARD_STEP:-10}
 PROC=${BOOT_GUARD_PROC:-/proc}
 PIDFILE=/tmp/boot-guard.pid
+HEALTHY=${BOOT_GUARD_HEALTHY:-/tmp/g2425g-boot-healthy}
 TAG=RH802W-BOOT:
 
 log() {
@@ -122,6 +123,7 @@ run() {
 		if [ "$ok" -ge "$SETTLE" ] && [ "$answered" = 1 ]; then
 			if mark_write GOOD; then
 				log "this start works: OpenWrt stays"
+				touch "$HEALTHY"
 				rm -f "$PIDFILE"
 				exit 0
 			fi
@@ -168,6 +170,7 @@ state) state ;;
 keep)
 	mark_write GOOD || { echo "cannot write the mark" >&2; exit 1; }
 	stop_watch
+	touch "$HEALTHY"
 	echo "OpenWrt stays."
 	;;
 stock)

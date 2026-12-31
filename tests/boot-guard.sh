@@ -54,10 +54,10 @@ for x in logger ubus jsonfilter ping sync; do printf '#!/bin/sh\nexit 0\n' | too
 
 # go STATE: one start with this mark; $t/at may change things on the way
 go() {
-	rm -f "$t/events"
+	rm -f "$t/events" "$t/boot-healthy"
 	printf 'RH802W-BOOT:%s' "$1" >"$t/mark"
 	echo "20.00 0" >"$t/proc/uptime"
-	T=$t PATH="$t/bin:$PATH" BOOT_GUARD_PROC=$t/proc sh "$G" run >/dev/null 2>&1
+	T=$t PATH="$t/bin:$PATH" BOOT_GUARD_PROC=$t/proc BOOT_GUARD_HEALTHY=$t/boot-healthy sh "$G" run >/dev/null 2>&1
 }
 check() { # what, mark, rebooted?
 	local m r=no
@@ -75,7 +75,9 @@ good() {
 }
 
 good; go USE1; check "first start, a PC on the LAN: stays" GOOD no
+[ -e "$t/boot-healthy" ] && echo "ok   healthy file created" || { echo "FAIL healthy file not created"; fail=1; n=$((n + 1)); }
 good; : >"$t/neigh"; go USE1; check "first start, nobody answers: stock" USE1 yes
+[ ! -e "$t/boot-healthy" ] && echo "ok   no healthy file on failure" || { echo "FAIL healthy file exists after failure"; fail=1; n=$((n + 1)); }
 good; echo '192.168.1.10 lladdr 02:00:00:00:00:01 STALE' >"$t/neigh"; go USE1; check "first start, the PC no longer answers: stock" USE1 yes
 good; : >"$t/addr"; go USE1; check "first start, no LAN address: stock" USE1 yes
 good; echo dropbear >"$t/running"; go USE1; check "first start, no web server: stock" USE1 yes
@@ -96,8 +98,9 @@ printf '#!/bin/sh\nif [ $(($1 %% 60)) -lt 30 ]; then echo dropbear; echo uhttpd;
 go USE1; check "services that keep dying: stock" USE1 yes
 good
 
-cmd() { T=$t PATH="$t/bin:$PATH" BOOT_GUARD_PROC=$t/proc sh "$G" "$@" >/dev/null 2>&1; }
-printf 'RH802W-BOOT:USE1' >"$t/mark"; rm -f "$t/events"; cmd keep; check "keep" GOOD no
+cmd() { T=$t PATH="$t/bin:$PATH" BOOT_GUARD_PROC=$t/proc BOOT_GUARD_HEALTHY=$t/boot-healthy sh "$G" "$@" >/dev/null 2>&1; }
+printf 'RH802W-BOOT:USE1' >"$t/mark"; rm -f "$t/events" "$t/boot-healthy"; cmd keep; check "keep" GOOD no
+[ -e "$t/boot-healthy" ] && echo "ok   keep creates healthy file" || { echo "FAIL keep did not create healthy file"; fail=1; n=$((n + 1)); }
 cmd stock; check "stock" STOP no
 printf 'dev:\n' >"$t/proc/mtd"; printf 'RH802W-BOOT:USE1' >"$t/mark"; cmd run; check "started from memory: nothing" USE1 no
 
