@@ -6,8 +6,7 @@ firmware slot. The stock firmware stays in the first, and the router goes back
 to it by itself when OpenWrt fails to start.
 
 > **Experimental.** Tried on one router. With the fibre plugged in, OpenWrt
-> registers at the exchange by itself, with the unit's own serial number. No
-> images are published yet: build your own.
+> registers at the exchange by itself, with the unit's own serial number.
 
 ## Status
 
@@ -57,7 +56,7 @@ the same chip. This table changes with every step.
 | Hardware NAT over the fibre | 🧪 | not tried yet: it needs a client on a LAN cable |
 | Provider's remote management (TR-069) | 🧪 | off by default. On 2026-12-25 the router reported to a test server, answered its questions, and recorded its changes without applying them. The same day Hathway was tried as a ready choice: its server address, and the login read from the router's own original firmware, so nothing has to be typed in. The choice is in images built from that day on. Not tried: Hathway's own server |
 | TEL port, on the models that have one | ❌ | not started. The router used here has none |
-| Releases with updates in the web UI | 🧪 | the first one, [v2026.12.1](https://github.com/dtechterminal/dttos-rh821gwv-dg/releases/latest), signed, is out since 2026-12-25. An update through the web UI needs a second one |
+| Releases with updates in the web UI | 🧪 | signed [releases](https://github.com/dtechterminal/dttos-rh821gwv-dg/releases) are out since 2026-12-25. Not noted yet: an update from one to the next through the web UI |
 
 ![Dashboard during the hardware NAT test](screenshots/dashboard.png)
 
