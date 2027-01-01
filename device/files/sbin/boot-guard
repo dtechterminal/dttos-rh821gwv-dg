@@ -28,6 +28,9 @@ LIMIT=${BOOT_GUARD_LIMIT:-600}
 SETTLE=${BOOT_GUARD_SETTLE:-60}
 STEP=${BOOT_GUARD_STEP:-10}
 PROC=${BOOT_GUARD_PROC:-/proc}
+# a test says what restarts; one that does not restarts nothing
+REBOOT=${BOOT_GUARD_REBOOT:-reboot}
+[ "$PROC" = /proc ] || REBOOT=${BOOT_GUARD_REBOOT:-false}
 PIDFILE=/tmp/boot-guard.pid
 HEALTHY=${BOOT_GUARD_HEALTHY:-/tmp/g2425g-boot-healthy}
 TAG=RH802W-BOOT:
@@ -93,7 +96,7 @@ uptime_s() { cut -d. -f1 "$PROC/uptime"; }
 restart() {
 	log "$1: restarting into the stock firmware"
 	sync
-	reboot
+	$REBOOT
 	sleep 60
 	echo b >"$PROC/sysrq-trigger"
 	sleep 15

@@ -1,5 +1,6 @@
 #!/bin/sh
 # tests/live/ppe-deadman on a PC, with stand-ins for the router's tools.
+. "$(dirname "$0")/apart.sh"
 cd "$(dirname "$0")" || exit 1
 D=$PWD/live/ppe-deadman
 t=$(mktemp -d) || exit 1
