@@ -16,7 +16,7 @@ open_image "${1:-}"
 radios='{ "phy0": { "path": "pci0000:00/0000:00:00.0", "info": { "antenna_rx": 3, "antenna_tx": 3, "bands": { "2G": { "ht": true, "max_width": 40, "default_channel": 1 } }, "radios": [] } },
 "phy1": { "path": "pci0001:00/0001:00:00.0", "info": { "antenna_rx": 3, "antenna_tx": 3, "bands": { "5G": { "ht": true, "vht": true, "max_width": 80, "default_channel": 36 } }, "radios": [] } } }'
 plug='ucode -e '\''let fs = require("fs"); let p = "/etc/board-base.json"; let b = json(fs.readfile(p)); b.wlan ??= {}; for (let k, v in json(fs.readfile("/tmp/radios"))) b.wlan[k] = v; fs.writefile(p, sprintf("%J", b));'\'
-defaults='cd /etc/uci-defaults; for f in 81_* 82_luci-cortex-setup 94-rh821gwv-country 98_rh821gwv-lan 99-rh821gwv-defaults; do ( . ./$f ); done'
+defaults='cd /etc/uci-defaults; for f in 81_* 82_luci-cortex-setup 94-g2425g-country 98_rh821gwv-lan 99-rh821gwv-defaults; do ( . ./$f ); done'
 on() {
 	local x
 	for x in 0 1; do
@@ -41,7 +41,7 @@ is "after an upgrade: own address kept" 192.168.77.1/24 network.lan.ipaddr
 is "after an upgrade: own name kept" mine wireless.default_radio0.ssid
 is "after an upgrade: switched off stays off" 1 wireless.default_radio1.disabled
 
-# the country: cortex.setup.country is its home, 94-rh821gwv-country
+# the country: cortex.setup.country is its home, 94-g2425g-country
 country() { # what, home, radio0, radio1, then wanted: home and both radios
 	inside "uci set cortex.setup.country=$2; uci set wireless.radio0.country=$3; uci set wireless.radio1.country=$4; uci commit; $defaults" >/dev/null 2>&1
 	is "country, $1: home" "$5" cortex.setup.country
@@ -54,7 +54,7 @@ country "one radio lost it" DE DE '' DE DE DE
 country "the radios are back at the image's own" DE IN IN DE DE DE
 country "changed under Settings, System" DE US US US US US
 country "the radios disagree" DE US IN DE DE DE
-country "never picked" '' FR FR '' FR FR
+country "picked on the radios only" '' FR FR FR FR FR
 
 start late
 echo "$radios" >"$r/tmp/radios"
