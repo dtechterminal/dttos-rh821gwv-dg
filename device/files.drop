@@ -11,6 +11,8 @@ lib/g2425g/bootflag.sh
 # the web UI's slot backend for those flags: rh821gwv-slot.uc here
 usr/share/rpcd/ucode/g2425g-slot.uc
 usr/share/rpcd/acl.d/g2425g-slot.json
+# updates into the slot that does not run write the Nokia's boot slots
+usr/sbin/g2425g-slots
 etc/uci-defaults/99-g2425g-slotb-test
 # WiFi calibration: here the device tree reads it straight from "reservearea"
 lib/g2425g/wifi-cal.sh
