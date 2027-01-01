@@ -11,7 +11,7 @@ to it by itself when OpenWrt fails to start.
 
 ## Status
 
-Last update: **2026-12-31**. Goal: the same as our
+Last update: **2027-01-02**. Goal: the same as our
 [Nokia G-2425G port](https://github.com/dtechterminal/g2425g-openwrt), which has
 the same chip. This table changes with every step.
 
@@ -43,11 +43,13 @@ the same chip. This table changes with every step.
 | Hardware crypto engine | ✅ | all 32 algorithms pass the kernel's own tests; speed not measured |
 | Routing in software | ✅ | 490 to 630 Mbit/s through NAT, processor 60 % busy |
 | Hardware NAT | 🧪 | 927 Mbit/s with the processor 98 % idle; 30 minutes of full load without an error. Still off by default: only tried in and out by one socket |
-| Internet through a LAN socket | ✅ | DHCP and DHCPv6: online, also a WiFi client behind the NAT (59 Mbit/s down, 91 up, over WiFi). PPPoE against a test server without a password: connects, full-size packets pass; its speed is not measured |
+| Internet through a LAN socket | ✅ | DHCP and DHCPv6: online, also a WiFi client behind the NAT (59 Mbit/s down, 91 up, over WiFi). PPPoE against a test server without a password: connects, full-size packets pass; its speed is not measured. Since 2027-01-02 the LAN stays within reach when the other router uses 192.168.1.x too; when that one is itself at 192.168.1.254, change the LAN's network in Settings. Tested on a PC, not on hardware |
 | Internet through another WiFi network | ✅ | tried on 2026-12-25 on 2.4 GHz against a test network: about 70 Mbit/s each way through NAT, with the router's own WiFi still up |
 | Internet through USB (phone, dongle) | 🧪 | not tried: no device at hand |
 | Lamps | ✅ | matched one by one with a camera on 2026-12-25: power, LOS (red, blinks without fibre), LAN 1 and 2, 2.4 and 5 GHz. PON, NET and USB light on the right pin, but were not yet seen lit by a fibre or a USB device ([pins](notes/board-facts.md#lamps-and-buttons)) |
-| Reset and WPS buttons | ✅ | both pressed on 2026-12-25: a press, a long press and letting go all arrive |
+| Reset and WPS buttons | 🧪 | both pressed on 2026-12-25: a press, a long press and letting go all arrive. RESET: under 5 seconds restarts, 5 seconds or more erases the settings. An owner reported on 2027-01-02 that the button restarted the router and erased nothing; the cause is not known (see the next line) |
+| Factory reset | 🧪 | since 2027-01-02 one way for the button, the web UI (Settings, Management, Backup and Restart), LuCI and TR-069: it looks whether the settings are really gone before it restarts, and at the next start whether DHCP answers on the LAN, and logs both. Made after a report that a reset from LuCI left the LAN without DHCP and the button erased nothing. Neither could be repeated on a PC, and the new way is not tested on hardware |
+| Address after an install or a reset | 🧪 | http://192.168.1.254 since 2027-01-02, like our other routers, before that 192.168.10.1. An updated router keeps its own. Not tested on hardware |
 | USB | 🧪 | not tried with a device yet. It may have no power: no switch for it was found |
 | Fibre (GPON) | 🧪 | **registered on Hathway's live network on 2026-12-24**: the exchange accepts the router and sets up the Internet service. In the image: up by itself after a restart. 77 minutes without a fault so far, checked every minute, with a router online behind it; a run of days is not tested. Without a fibre the driver once stopped itself at a cold start because of one wrong light reading; it now measures again first |
 | Bridge mode over the fibre | ✅ | **a UniFi router on LAN 1 is online over Hathway (PPPoE) since 2026-12-25**: 447 Mbit/s down, 373 up, 2.6 ms to 1.1.1.1, full-size packets pass. The buttons in the web UI (Settings, Internet) switch it on and off. Details: [notes/fibre.md](notes/fibre.md) |
@@ -82,8 +84,9 @@ router that is not like the one we know.
     ./build.sh        # the images, in dist/
     ./ram-image.sh    # then the image for the first test, in dist/ram/
 
-The router is at http://192.168.10.1 (`device/diffconfig`; the bootloader stays
-at 192.168.1.1). WiFi is on from the first start, so no cable is needed.
+The router is at http://192.168.1.254 (`device/diffconfig`; the bootloader stays
+at 192.168.1.1). Images until v2027.1.1 had 192.168.10.1, and a router that is
+updated keeps the address it has. WiFi is on from the first start, so no cable is needed.
 `build.sh` makes a random password once and prints it; it is also in
 `dist/wifi.txt`. For your own: `WIFI_KEY=... ./build.sh`. The password is in the
 images, so do not publish them. The release workflow has none, and its images

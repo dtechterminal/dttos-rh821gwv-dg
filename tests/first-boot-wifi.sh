@@ -35,7 +35,7 @@ echo "$radios" >"$r/tmp/radios"
 inside "/bin/config_generate; $plug; $defaults" >/dev/null 2>&1
 on "first start"
 is "first start: the setup page opens" "" cortex.setup.done
-is "first start: LAN address" 192.168.10.1/24 network.lan.ipaddr
+is "first start: LAN address" 192.168.1.254/24 network.lan.ipaddr
 inside "uci set network.lan.ipaddr=192.168.77.1/24; uci commit network; uci set wireless.default_radio0.ssid=mine; uci set wireless.default_radio1.disabled=1; uci commit wireless; $defaults; /sbin/wifi config" >/dev/null 2>&1
 is "after an upgrade: own address kept" 192.168.77.1/24 network.lan.ipaddr
 is "after an upgrade: own name kept" mine wireless.default_radio0.ssid

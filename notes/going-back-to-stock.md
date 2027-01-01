@@ -90,7 +90,7 @@ for the dump.
    socket by cable. With an image you built yourself you can join its WiFi
    instead (name and password are in `dist/wifi.txt`); the published ones have
    WiFi off.
-   Stay connected and open http://192.168.10.1. A phone may leave a WiFi without
+   Stay connected and open http://192.168.1.254. A phone may leave a WiFi without
    Internet by itself: switch its mobile data off and choose to stay.
    The setup page asks for a root password and your own WiFi name and password.
 5. `boot-guard status` on the router (SSH) should say that OpenWrt stays.

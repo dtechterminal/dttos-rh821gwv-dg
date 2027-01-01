@@ -4,7 +4,7 @@
 # stuck PPE would leave the LAN dead. This one wants a sign of life over the
 # cable from a PC, every minute or so:
 #
-#   ssh root@192.168.10.1 'cut -d. -f1 /proc/uptime >/tmp/ppe-alive'
+#   ssh root@192.168.1.254 'cut -d. -f1 /proc/uptime >/tmp/ppe-alive'
 #
 # None for 300 seconds (the first one by 700 seconds after the start, when
 # boot-guard is long done): PPE off, restart. It does nothing without the PPE.

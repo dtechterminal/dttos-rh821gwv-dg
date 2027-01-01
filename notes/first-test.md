@@ -73,7 +73,7 @@ that can write at start. So nothing in it should write flash.
    If TFTP does not work: `xmdm 80020000 <length in hex>` and send it by
    Xmodem. That takes a quarter of an hour or more.
 3. `jump 80020000`. The bootloader is at 192.168.1.1, our image at
-   192.168.10.1: set the PC to get its address by DHCP now.
+   192.168.1.254: set the PC to get its address by DHCP now.
 
 The emulator says this works. It does not know the hardware.
 
