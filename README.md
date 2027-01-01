@@ -27,7 +27,7 @@ the same chip. This table changes with every step.
 | WiFi 2.4 and 5 GHz | ✅ | a laptop joined both. 2.4 GHz about 50 Mbit/s, 5 GHz close to the router: 616 Mbit/s to it. Between a WiFi laptop and a computer on LAN 2: 300 down, 390 up. WPA3 works on both bands. From further away 110 to 210 |
 | Web UI | ✅ | its pages open without an error (23 looked at). Bridge mode, both firmware buttons, a network and a WiFi were set up and removed through it |
 | Guest network made in the web UI | ✅ | since 2026-12-25: works on both bands, shut off from the LAN. One made with an older image gets its addresses back with the upgrade, and its second band when its WiFi is saved once |
-| Firmware page: slots, keep OpenWrt, return to stock | ✅ | both buttons pressed on 2026-12-25: "Return to stock" restarted into the stock firmware, "Keep OpenWrt" made a fresh install stay, also after a restart |
+| Firmware page: slots, keep OpenWrt, return to stock | ✅ | both buttons pressed on 2026-12-25: "Return to stock" restarted into the stock firmware, "Keep OpenWrt" made a fresh install stay, also after a restart. Since 2027-01-01: while the router checks a new version by itself the page says so and has no buttons; they come back only when the check fails. Not tested on hardware |
 | WireGuard | ✅ | 91 Mbit/s down, 112 up for a client on the LAN |
 | Ad blocking, encrypted DNS | ✅ | for the router and a client; 49,827 names blocked with one list |
 | SQM (cake) | ✅ | 16 Mbit/s of data at a limit of 20, both ways |

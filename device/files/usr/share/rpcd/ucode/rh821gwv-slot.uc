@@ -4,7 +4,7 @@
 // G-2425G's plugin (configs/files/usr/share/rpcd/ucode/g2425g-slot.uc in the
 // parent, not in this image).
 //
-//   status                -> { available, state, record, deadman, max_fail,
+//   status                -> { available, state, check_failed, record, deadman, max_fail,
 //                              next_slot, default_slot }
 //   keep      { dry_run } -> { ok, dry_run, output, save_dir, status }
 //   revert    { dry_run } -> { ok, dry_run, output, rebooting }
@@ -14,12 +14,18 @@
 // of the kernel decide, by one mark in flash:
 //
 //   GOOD  committed: this start works, the next one is OpenWrt again
-//   USE1  trial: the first start after an install or upgrade
+//   USE1  checking: the first start after an install or upgrade, while it is
+//         still being judged. boot-guard keeps it by itself, so there is
+//         nothing to press. When the judging ended without GOOD it is a trial
 //   USE2  committed, but this start is still being judged: until that is over
 //         (about a minute) the next start is stock. When the judging ended
 //         without GOOD it is a trial
 //   STOP  trial: the next start is stock unless it is kept after all
 //   else  unknown
+//
+// "check_failed" says that a trial is one whose judging ended without GOOD, and
+// not a return to stock that somebody asked for (STOP): nobody keeps it any more,
+// so a person has to choose.
 //
 // Slot 'A' is stock slot 1, 'B' is slot 2. The Nokia's words in "record" are
 // filled in from that, because the UI falls back on them. dry_run changes
@@ -69,16 +75,21 @@ function status() {
 	if (!g)
 		return { available: false };
 
-	const judged = g.watch == 1;
+	/* at 0 s the watch is over and restarts the router */
+	const judged = g.watch == 1 && g.remaining > 0;
 	const st = g.mark == 'GOOD' || (g.mark == 'USE2' && judged) ? 'committed' :
+		g.mark == 'USE1' && judged ? 'checking' :
 		g.mark in [ 'USE1', 'USE2', 'STOP' ] ? 'trial' : 'unknown';
 	/* the stub starts OpenWrt on GOOD and TRY1 only */
 	const next = g.mark in [ 'GOOD', 'TRY1' ] ? 'B' : 'A';
 	const dflt = st == 'committed' ? 'B' : next;
+	/* the watch restarts the router when this start does not work out */
+	const ends = g.watch == 1 && st != 'committed';
 
 	return {
 		available: true,
 		state: st,
+		check_failed: st == 'trial' && g.mark != 'STOP',
 		mark: g.mark,
 		record: {
 			commit: dflt == 'B' ? 1 : 0,
@@ -89,11 +100,11 @@ function status() {
 			active: 1,
 			records_match: true
 		},
-		/* only a trial is counted down: USE2 ends well by itself */
+		/* not USE2: that ends well by itself */
 		deadman: {
-			armed: judged && st == 'trial',
+			armed: ends,
 			window: g.limit,
-			remaining: judged && st == 'trial' ? g.remaining : null
+			remaining: ends ? g.remaining : null
 		},
 		max_fail: MAX_FAIL,
 		next_slot: next,

@@ -72,15 +72,15 @@ up 100
 mark GOOD; call status
 has "good: OpenWrt stays" available=true state=committed next_slot=B default_slot=B record.commit=1 record.next_active=1 record.active=1 record.image0_is_valid=1 deadman.armed=false max_fail=1
 mark USE1; watch; call status
-has "just installed: trial, counted down" state=trial next_slot=A default_slot=A deadman.armed=true deadman.remaining=500 deadman.window=600
+has "just installed: being checked, nothing to press" state=checking check_failed=false next_slot=A default_slot=A deadman.armed=true deadman.remaining=500 deadman.window=600
 up 700; call status
-has "the count never goes below 0" deadman.remaining=0
+has "the count never goes below 0, and the check is over then" state=trial check_failed=true deadman.remaining=0
 up 100; mark USE2; call status
 has "later start, still judged: committed" state=committed default_slot=B next_slot=A deadman.armed=false
 stop; call status
-has "later start, not judged any more: trial" state=trial next_slot=A deadman.armed=false
+has "later start, not judged any more: trial" state=trial check_failed=true next_slot=A deadman.armed=false
 mark STOP; call status
-has "stock chosen: trial" state=trial next_slot=A default_slot=A
+has "stock chosen: trial, not a failed check" state=trial check_failed=false next_slot=A default_slot=A
 mark TRY1; call status
 has "the stub did not run: unknown" state=unknown
 mark XXXX; call status
