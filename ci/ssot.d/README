@@ -1,0 +1,4 @@
+# Facts of this router that are written in several files and have to agree.
+# The guard itself and the rules every router shares are in the parent,
+# DTTOS-wrt-main (ci/ssot.sh, ci/ssot.d/child). From a checkout of it:
+#   sh ci/ssot.sh <this checkout>
