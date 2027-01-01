@@ -11,6 +11,7 @@
 # that the mark is written on a router, or that stock starts.
 #
 #   tests/web-firmware-page.sh [sysupgrade image]
+. "$(dirname "$0")/apart.sh"
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . tests/image.sh

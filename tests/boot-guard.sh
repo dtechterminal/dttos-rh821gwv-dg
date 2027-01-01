@@ -1,5 +1,6 @@
 #!/bin/sh
 # device/files/sbin/boot-guard on a PC, with stand-ins for the router's tools.
+. "$(dirname "$0")/apart.sh"
 cd "$(dirname "$0")/.." || exit 1
 G=$PWD/device/files/sbin/boot-guard
 t=$(mktemp -d) || exit 1
@@ -57,7 +58,7 @@ go() {
 	rm -f "$t/events" "$t/boot-healthy"
 	printf 'RH802W-BOOT:%s' "$1" >"$t/mark"
 	echo "20.00 0" >"$t/proc/uptime"
-	T=$t PATH="$t/bin:$PATH" BOOT_GUARD_PROC=$t/proc BOOT_GUARD_HEALTHY=$t/boot-healthy sh "$G" run >/dev/null 2>&1
+	T=$t PATH="$t/bin:$PATH" BOOT_GUARD_REBOOT="$t/bin/reboot" BOOT_GUARD_PROC=$t/proc BOOT_GUARD_HEALTHY=$t/boot-healthy sh "$G" run >/dev/null 2>&1
 }
 check() { # what, mark, rebooted?
 	local m r=no

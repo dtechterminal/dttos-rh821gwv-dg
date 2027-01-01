@@ -5,6 +5,7 @@
 # the image and an emulator; the page's buttons: tests/web-firmware-page.sh.
 #
 #   UCODE=<OpenWrt>/staging_dir/hostpkg/bin/ucode tests/slot-state.sh
+. "$(dirname "$0")/apart.sh"
 cd "$(dirname "$0")/.." || exit 1
 UCODE=${UCODE:-openwrt/staging_dir/hostpkg/bin/ucode}
 [ -x "$UCODE" ] || { echo "skip: no host ucode ($UCODE)"; exit 0; }
