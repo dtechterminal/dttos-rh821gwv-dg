@@ -15,5 +15,3 @@ etc/uci-defaults/99-g2425g-slotb-test
 # WiFi calibration: here the device tree reads it straight from "reservearea"
 lib/g2425g/wifi-cal.sh
 lib/preinit/82_g2425g_wifi_cal
-# 94-rh821gwv-country does it here, with one difference (see there)
-etc/uci-defaults/94-g2425g-country
