@@ -4,16 +4,12 @@ Date: Thu, 24 Dec 2026 18:47:28 +0530
 Subject: [PATCH 3/5] econet: en7528: RH821GWV-DG: two LAN sockets, the laser
  chip
 
-The hardware NAT's safety latch asks pstore how the last start ended. This
-board had no ramoops, so every end that was not a clean restart, a power cut
-included, counted as a hang and would switch hardware NAT off.
+The router has two LAN sockets, on switch ports 3 and 4. Ports 1 and 2 are
+not brought out, so lan3 and lan4 go.
 
-A soft lockup did not restart the router either: procd goes on feeding the
-watchdog from another CPU. softlockup_panic=1, as on the Nokia G-2425G.
-
-Not tested on a router: whether RAM outlives this bootloader's DRAM setup.
-Its code does not write to that MiB. If RAM is lost, a hang looks like a
-power cut, and only the third one in a row switches hardware NAT off.
+Describe the EN7571 laser chip on its I2C bus, with the unit's calibration
+in reservearea (only read). GPIO 16, its transmit-disable pin, stays
+reserved.
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 ---
