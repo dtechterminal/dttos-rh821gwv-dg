@@ -39,7 +39,8 @@ the same chip. This table changes with every step.
 | Block a client | ✅ | since 2026-12-25: refuses everything a device sends and ends what it has open. Images built before let open connections and pings go on. Not tried with hardware NAT on, or over IPv6 |
 | Latency monitor, usage per client, client names, channel choice, settings backup, problem report | ✅ | all tried on 2026-12-25. The channel scan moved 2.4 GHz to a quieter channel; neither the WiFi password nor a MAC address was found in the report |
 | AmneziaWG, Tailscale | 🧪 | add-ons, not in the image; not tried here |
-| Hardware crypto engine | ✅ | all 32 algorithms pass the kernel's own tests; speed not measured |
+| Hardware crypto engine | ✅ | all 32 algorithms pass the kernel's own tests; speed not measured. Since v2027.1.6 those tests no longer write into memory that is not theirs, and requests of a megabyte and more (encrypted network share) come back right. Not tested on hardware |
+| Flows: the router's connections, and what the firewall blocked | 🧪 | since v2027.1.6 (Insights, Flows). In memory; a longer history needs a USB drive. Not tested on hardware |
 | Routing in software | ✅ | 490 to 630 Mbit/s through NAT, processor 60 % busy |
 | Hardware NAT | 🧪 | 927 Mbit/s with the processor 98 % idle; 30 minutes of full load without an error. Still off by default: only tried in and out by one socket |
 | Internet through a LAN socket | ✅ | DHCP and DHCPv6: online, also a WiFi client behind the NAT (59 Mbit/s down, 91 up, over WiFi). PPPoE against a test server without a password: connects, full-size packets pass; its speed is not measured. Since 2027-01-02 the LAN stays within reach when the other router uses 192.168.1.x too; when that one is itself at 192.168.1.254, change the LAN's network in Settings. Tested on a PC, not on hardware |
@@ -56,6 +57,8 @@ the same chip. This table changes with every step.
 | Hardware NAT over the fibre | 🧪 | not tried yet: it needs a client on a LAN cable |
 | Provider's remote management (TR-069) | 🧪 | off by default. On 2026-12-25 the router reported to a test server, answered its questions, and recorded its changes without applying them. The same day Hathway was tried as a ready choice: its server address, and the login read from the router's own original firmware, so nothing has to be typed in. The choice is in images built from that day on. Not tried: Hathway's own server |
 | TEL port, on the models that have one | ❌ | not started. The router used here has none |
+| Updates of the web UI alone, without a restart | 🧪 | since v2027.1.3. None is offered yet, so not tried |
+| Apps you added come back after an update | ❌ | the Nokia keeps them on a partition that this router does not have: install them again |
 | Releases with updates in the web UI | 🧪 | signed [releases](https://github.com/dtechterminal/dttos-rh821gwv-dg/releases) are out since 2026-12-25. Not noted yet: an update from one to the next through the web UI |
 
 ![Dashboard during the hardware NAT test](screenshots/dashboard.png)
