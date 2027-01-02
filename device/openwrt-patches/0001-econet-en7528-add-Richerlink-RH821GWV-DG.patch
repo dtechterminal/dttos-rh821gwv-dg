@@ -534,7 +534,7 @@ index 8d27462..c85123c 100644
 --- a/target/linux/econet/image/en7528.mk
 +++ b/target/linux/econet/image/en7528.mk
 @@ -106,3 +106,58 @@ define Device/nokia_g-2425g-415m
-   HDR2_VERSION := OpenWrt-415M-$(REVISION)
+   HDR2_VERSION := OpenWrt-415M-AB-$(REVISION)
  endef
  TARGET_DEVICES += nokia_g-2425g-415m
 +
