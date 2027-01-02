@@ -17,3 +17,10 @@ etc/uci-defaults/99-g2425g-slotb-test
 # WiFi calibration: here the device tree reads it straight from "reservearea"
 lib/g2425g/wifi-cal.sh
 lib/preinit/82_g2425g_wifi_cal
+# App storage on the Nokia's "data" partition: this router has no such
+# partition, so it never did anything here. Since the parent's updates into the
+# other slot it also reads lib/g2425g/bootflag.sh (above) and stops without it.
+etc/init.d/g2425g-apps
+etc/rc.d/S01g2425g-apps
+usr/sbin/g2425g-apps
+lib/upgrade/g2425g-apps.sh
